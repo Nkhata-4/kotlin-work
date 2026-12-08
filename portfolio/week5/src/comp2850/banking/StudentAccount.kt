@@ -1,16 +1,15 @@
 package comp2850.banking
 
-class StudentAccount(overdraft: Int) : BankAccount(holder) {
+class StudentAccount(withdraw: Int) : BankAccount(holder) {
 
-    var overdraft: Int = 0
+    val overdraft: Int = 0
         set(value) {
             require(overdraft <= 100) { throw IllegalArgumentException("Overdraft limit must be in range 0 - 100") }
         }
         field = value
 
     
-    //abstract
-    fun withdrawalsAllowed(): Boolean {
+    fun withdrawalsAllowed(amount: Double): Boolean {
         if (balance - amount < -overdraft) {
             return false
         }
@@ -19,7 +18,7 @@ class StudentAccount(overdraft: Int) : BankAccount(holder) {
         }
     }
 
-    override fun withdraw(amount: Double): Boolean {
+    fun withdraw(amount: Double): Boolean {
         require(amount > 0) { throw IllegalArgumentException("Withdrawal amount must be greater than 0") }
     
         if (balance - amount < -overdraft) {
