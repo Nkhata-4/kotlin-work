@@ -5,11 +5,7 @@ import kotlin.math.sqrt
 
 //typealias Triangle = Triple<Double,Double,Double>
 
-class Triangle {
-
-    var a: Double
-    var b: Double
-    var c: Double
+class Triangle (var a: Double, var b: Double, var c: Double) {
 
     fun isValidTriangle(): Boolean {
         if ((a + b > c) && (a + c > b) && (b + c > a)) {
@@ -20,12 +16,11 @@ class Triangle {
         }
     }
     fun perimeter(): Double {
-        perimeter = a + b + c
-        return perimeter
+        return a + b + c
     }
 
     fun semiPerimeter(): Double {
-        return perimeter / 2
+        return perimeter() / 2
     }
 
     fun triangleArea(): Double {
