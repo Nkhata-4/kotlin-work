@@ -1,12 +1,12 @@
 package comp2850.banking
 
-class StudentAccount(withdraw: Int) : BankAccount(holder) {
+class StudentAccount(holder: String) : BankAccount(holder) {
 
-    val overdraft: Int = 0
+    var overdraft: Int = 0
         set(value) {
-            require(overdraft <= 100) { throw IllegalArgumentException("Overdraft limit must be in range 0 - 100") }
+            require(overdraft <= 100 && overdraft >= 0) { throw IllegalArgumentException("Overdraft limit must be in range 0 - 100") }
+            field = value
         }
-        field = value
 
     
     fun withdrawalsAllowed(amount: Double): Boolean {
@@ -18,14 +18,14 @@ class StudentAccount(withdraw: Int) : BankAccount(holder) {
         }
     }
 
-    fun withdraw(amount: Double): Boolean {
+    override fun withdraw(amount: Int): Unit {
         require(amount > 0) { throw IllegalArgumentException("Withdrawal amount must be greater than 0") }
     
-        if (balance - amount < -overdraft) {
+        if (withdrawalsAllowed(amount.toDouble()) == false) {
             throw IllegalArgumentException("Insufficient funds for withdrawal")
         }
         else {
-            return balance -= amount
+            balance -= amount
         }
     }
     
